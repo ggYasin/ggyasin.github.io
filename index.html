@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0b0c" />
-    <title>Yasin Fadaee — Software &amp; Systems Engineer</title>
+    <title>Yasin Fadaee — DevOps &amp; Web Engineering</title>
     <meta
       name="description"
-      content="Yasin Fadaee, software engineer working across web interfaces, Android, backend systems, infrastructure and automation."
+      content="Yasin Fadaee, DevOps and web engineer. I design web interfaces, build full-stack TypeScript applications and automate deployments on Linux."
     />
     <link rel="icon" href="assets/yf.svg" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,6 +17,14 @@
         .buttons,
         .hint {
           display: none;
+        }
+        #expertise,
+        .panel {
+          height: auto;
+          position: static;
+        }
+        .visual {
+          position: static;
         }
         .stage canvas {
           background-image: url(assets/knot.webp);
@@ -53,99 +61,104 @@
       </div>
     </header>
     <main>
-      <section id="overview" class="wrap">
-        <div class="intro">
-          <p class="label">Software &amp; systems engineer</p>
-          <h1>Yasin<br />Fadaee<span>.</span></h1>
-          <p class="lead">I build software from the interface down to the infrastructure it runs on.</p>
-          <a class="cta" href="#expertise"
-            >Explore expertise<svg><use href="#arrow" /></svg
-          ></a>
-        </div>
-        <figure aria-label="Interactive particle sculptures">
-          <div class="stage">
-            <div class="field"></div>
-            <canvas
-              width="1000"
-              height="960"
-              tabindex="0"
-              aria-label="Particle sculpture. Drag or use arrow keys to rotate."
-              >A trefoil knot made of glowing particles.</canvas
-            >
-            <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span class="hint mono">Drag to rotate</span>
+      <div class="story wrap">
+        <section id="overview">
+          <div class="intro">
+            <p class="label">DevOps &amp; web engineering</p>
+            <h1>Yasin<br />Fadaee<span>.</span></h1>
+            <p class="lead">
+              I design web interfaces and build the systems that take them from code to production.
+            </p>
+            <a class="cta" href="#expertise"
+              >Explore expertise<svg><use href="#arrow" /></svg
+            ></a>
           </div>
-          <figcaption class="controls">
-            <div class="mono" aria-live="polite" aria-atomic="true">
-              <b id="num">Fig. 01</b><span id="shape">Trefoil knot</span>
+        </section>
+        <div class="visual">
+          <figure aria-label="Interactive particle sculptures">
+            <div class="stage">
+              <div class="field"></div>
+              <canvas
+                width="1000"
+                height="960"
+                tabindex="0"
+                aria-label="Particle sculpture. Drag or use arrow keys to rotate."
+                >A trefoil knot made of glowing particles.</canvas
+              >
+              <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="hint mono">Drag to rotate</span>
             </div>
-            <div class="buttons">
-              <button id="prev" aria-label="Previous shape">
-                <svg><use href="#arrow" /></svg>
-              </button>
-              <button id="play" aria-label="Pause animation">
-                <svg viewBox="0 0 24 24">
-                  <path d="M8 5v14m8-14v14" />
-                  <path d="M6 4v16l13-8z" />
-                </svg>
-              </button>
-              <button id="next" aria-label="Next shape">
-                <svg><use href="#arrow" /></svg>
-              </button>
+            <figcaption class="controls">
+              <div class="mono" aria-live="polite" aria-atomic="true">
+                <b id="num">Fig. 00</b><span id="shape">Overview</span>
+              </div>
+              <div class="buttons">
+                <button id="prev" aria-label="Previous area">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+                <button id="play" aria-label="Pause animation">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14m8-14v14" />
+                    <path d="M6 4v16l13-8z" />
+                  </svg>
+                </button>
+                <button id="next" aria-label="Next area">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <section id="expertise" aria-labelledby="expertise-title">
+          <div class="panel">
+            <div class="chapters">
+              <h2 class="label" id="expertise-title">01 / Expertise</h2>
+              <div class="skills">
+                <details open data-figure="Delivery loop" data-poster="loop">
+                  <summary>DevOps &amp; delivery</summary>
+                  <p>
+                    I automate the path from a commit to a running service. I build container images, test
+                    migrations and rehearse rollbacks before a release goes live.
+                  </p>
+                  <small>Docker Compose · CI/CD · Bash · Playwright</small>
+                </details>
+                <details data-figure="Page layers" data-poster="layers">
+                  <summary>Web design</summary>
+                  <p>
+                    I use type, spacing and motion to guide the eye through busy screens. I design in both
+                    reading directions, down to how a menu opens and where the next action sits.
+                  </p>
+                  <small>Tailwind CSS · Radix UI · Motion · RTL</small>
+                </details>
+                <details data-figure="Components" data-poster="modules">
+                  <summary>Frontend engineering</summary>
+                  <p>
+                    I turn designs into reusable React components. I want a table to stay responsive while
+                    data changes, and a form to remember what you typed if a request fails.
+                  </p>
+                  <small>TypeScript · React · Next.js · TanStack Query</small>
+                </details>
+                <details data-figure="Data stack" data-poster="data">
+                  <summary>APIs &amp; databases</summary>
+                  <p>
+                    I define typed API contracts and trace them down to the query. I check who can access each
+                    record, how updates behave under load and what happens on a retry.
+                  </p>
+                  <small>Hono · Zod · Prisma · PostgreSQL · SQL Server</small>
+                </details>
+                <details data-figure="Service mesh" data-poster="network">
+                  <summary>Infrastructure</summary>
+                  <p>
+                    I run Linux services behind reverse proxies. I follow traffic from DNS through TLS to the
+                    container, then check the cache, storage and logs to find where a request stalled.
+                  </p>
+                  <small>Linux · Traefik · Redis · MinIO · TLS</small>
+                </details>
+              </div>
             </div>
-          </figcaption>
-        </figure>
-      </section>
-      <section id="expertise" class="wrap block">
-        <div class="section-title">
-          <p class="label">01 / What I work on</p>
-          <h2>Expertise<span>.</span></h2>
-          <div id="layers" aria-hidden="true"></div>
-        </div>
-        <div class="skills">
-          <details open>
-            <summary>Web interfaces</summary>
-            <p>
-              I build responsive interfaces for people who spend hours in them. I pay particular attention to
-              keyboard navigation, loading states, and layouts that read just as naturally right to left.
-            </p>
-            <small>TypeScript · React · Next.js · CSS</small>
-          </details>
-          <details>
-            <summary>Android</summary>
-            <p>
-              I like working close to the device. I design for unreliable connections, keep data local when I
-              can, and trace what happens when Android puts an app in the background.
-            </p>
-            <small>Kotlin · Java · Android SDK · ADB</small>
-          </details>
-          <details>
-            <summary>Backend &amp; data</summary>
-            <p>
-              I design APIs, model relational data, and connect services that speak different languages. I
-              plan for the awkward cases, like a request that times out after the database has already
-              committed it.
-            </p>
-            <small>Node.js · Python · PostgreSQL · SQL Server</small>
-          </details>
-          <details>
-            <summary>Infrastructure</summary>
-            <p>
-              I run services on Linux and follow requests through DNS, TLS, reverse proxies, and containers. I
-              care about how quickly I can explain a failure and restore a working system.
-            </p>
-            <small>Linux · Docker · Traefik · Networking</small>
-          </details>
-          <details>
-            <summary>Automation &amp; tooling</summary>
-            <p>
-              When I find myself checking the same thing twice, I start thinking about a tool. I write
-              scripts, build release pipelines, and give AI-assisted workflows checks I can run independently.
-            </p>
-            <small>Python · Bash · PowerShell · GitHub Actions</small>
-          </details>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
       <section id="approach" class="wrap block">
         <div class="section-title">
           <p class="label">02 / How I work</p>
@@ -173,10 +186,10 @@
               <circle cx="62" cy="50" r="4" />
               <circle class="hot" cx="62" cy="32" r="4" />
             </svg>
-            <h3>Isolate a change</h3>
+            <h3>Prototype the change</h3>
             <p>
-              I build the smallest version that tests my idea. Keeping one variable in play makes it easier to
-              tell what actually helped.
+              I test an interaction in the browser with a keyboard, a narrow screen and a slow connection.
+              That’s where I notice what a mockup missed.
             </p>
           </article>
           <article>
@@ -184,10 +197,10 @@
               <path d="M53 16a25 25 0 1 1-19-9M25 1l10 6-10 6" />
               <path class="check" d="m19 32 9 9 18-19" />
             </svg>
-            <h3>Test the edges</h3>
+            <h3>Verify the rollout</h3>
             <p>
-              I interrupt a connection, repeat a request, or restart a service mid-task. Then I turn what
-              broke into a repeatable test.
+              I check the user journey again after deployment. A green health check means little if the page
+              loads and the first click fails.
             </p>
           </article>
         </div>

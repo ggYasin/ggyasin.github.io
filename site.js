@@ -1,77 +1,90 @@
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const layers = document.querySelector("#layers");
-const skills = [...document.querySelectorAll("details")];
 const links = [...document.querySelectorAll("nav a")];
-const sections = links.map((a) => document.querySelector(a.hash));
+const skills = [...document.querySelectorAll("details")];
+const section = document.querySelector("#expertise");
+const panel = document.querySelector(".panel");
+const chapters = document.querySelector(".chapters");
+const approach = document.querySelector("#approach");
+const steps = [...document.querySelectorAll("article")];
+const canvas = document.querySelector("canvas");
+const figures = [{ figure: "Overview", poster: "knot" }, ...skills.map((s) => s.dataset)];
+let active = -1;
+let tab = -1;
 
-layers.innerHTML = `<svg viewBox="0 0 310 284">
-  <defs>
-    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-      <path d="M0 0h10v10" stroke="currentColor" stroke-width=".7"/>
-    </pattern>
-  </defs>
-  ${skills
-    .map(
-      (_, i) => `<g style="--i:${i - 2}" data-layer="${i}">
-    <g transform="translate(145 142) matrix(1 .44 -1 .44 0 0)">
-      <rect x="-68" y="-68" width="136" height="136" rx="4" fill="#101011" stroke-width="1.2"/>
-      <rect x="-67" y="-67" width="134" height="134" rx="4" fill="url(#grid)" stroke="none"/>
-      <circle cx="58" cy="58" r="2" fill="currentColor"/>
-    </g>
-    <path d="M213 171h55l13-13h16" stroke-width="1"/>
-    <circle cx="298" cy="158" r="2" fill="currentColor"/>
-  </g>`,
-    )
-    .reverse()
-    .join("")}
-</svg>`;
-
-function highlight(index) {
-  layers
-    .querySelectorAll("[data-layer]")
-    .forEach((g) => g.classList.toggle("lit", +g.dataset.layer === index));
+function metrics() {
+  const offset = parseFloat(getComputedStyle(panel).top);
+  const start = scrollY + section.getBoundingClientRect().top - offset;
+  const stride = (section.offsetHeight - panel.offsetHeight) / (skills.length - 0.35);
+  return { start, stride };
 }
-function restore() {
-  highlight(skills.findIndex((skill) => skill.open));
+function goTo(number) {
+  const { start, stride } = metrics();
+  const top = number ? start + (number - 1) * stride : 0;
+  // A direct selection skips the intermediate chapters.
+  scrollTo({ top, behavior: "instant" });
+  scrollState();
 }
-restore();
-skills.forEach((skill, i) => {
-  const title = skill.querySelector("summary");
-  title.addEventListener("pointerenter", () => highlight(i));
-  title.addEventListener("pointerleave", restore);
-  title.addEventListener("focus", () => highlight(i));
-  title.addEventListener("blur", restore);
-  skill.addEventListener("toggle", () => {
-    if (skill.open)
-      skills.forEach((other) => {
-        if (other !== skill) other.open = false;
-      });
-    restore();
+skills.forEach((s, i) => {
+  s.querySelector("summary").addEventListener("click", (e) => {
+    e.preventDefault();
+    goTo(i + 1);
   });
 });
+document.querySelector("#prev").onclick = () => goTo((active + figures.length - 1) % figures.length);
+document.querySelector("#next").onclick = () => goTo((active + 1) % figures.length);
 
-const steps = [...document.querySelectorAll("article")];
+function syncFigure(index) {
+  if (index === active) return;
+  active = index;
+  skills.forEach((skill, i) => (skill.open = i === Math.max(0, index - 1)));
+  document.querySelector("#num").textContent = "Fig. 0" + index;
+  document.querySelector("#shape").textContent = figures[index].figure;
+  canvas.dispatchEvent(new CustomEvent("chapter", { detail: index }));
+}
+
 function scrollState() {
-  let index = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top < innerHeight * 0.42) index = i;
-  });
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = sections.length - 1;
-  links.forEach((link, i) => {
-    if (i === index) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
+  const { start, stride } = metrics();
+  const progress = (scrollY - start) / stride;
+  const index = progress < -0.55 ? 0 : Math.min(skills.length, Math.floor(progress + 0.5) + 1);
+  const current =
+    approach.getBoundingClientRect().top < innerHeight * 0.42 ||
+    scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      ? 2
+      : Number(index > 0);
+  if (current !== tab) {
+    tab = current;
+    links.forEach((link, i) => {
+      if (i === tab) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  syncFigure(index);
+  const open = skills[Math.max(0, index - 1)];
+  const fraction = Math.min(1, Math.max(0, progress - index + 1.5));
+  panel.style.setProperty("--read", index ? fraction : 0);
+  // On short screens, center the open text within the sticky viewport.
+  const excess = Math.max(0, (chapters.offsetHeight - panel.clientHeight) / 2 + 8);
+  const center = chapters.offsetHeight / 2 - open.offsetTop - open.offsetHeight / 2;
+  const shift = Math.min(excess, Math.max(-excess, center));
+  chapters.style.setProperty("--shift", shift + "px");
   steps.forEach((step, i) => {
     const top = step.getBoundingClientRect().top;
     const offset = innerWidth > 760 ? i * 0.085 : 0;
-    const progress = (1 - top / innerHeight - offset) / 0.3;
-    step.style.setProperty("--progress", Math.max(0, Math.min(1, progress)));
+    step.style.setProperty("--progress", Math.max(0, Math.min(1, (1 - top / innerHeight - offset) / 0.3)));
   });
-  const visibility = (innerHeight - layers.getBoundingClientRect().top) / (innerHeight * 0.55);
-  const spread = motion.matches ? 1 : Math.max(0, Math.min(1, visibility));
-  layers.style.setProperty("--spread", 10 + 26 * spread + "px");
+}
+let scheduled = false;
+function refresh() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => {
+    scheduled = false;
+    scrollState();
+  });
 }
 scrollState();
-addEventListener("scroll", scrollState, { passive: true });
-addEventListener("resize", scrollState);
-motion.addEventListener("change", scrollState);
+addEventListener("scroll", refresh, { passive: true });
+addEventListener("resize", refresh);
+document.fonts.ready.then(refresh);
+new ResizeObserver(refresh).observe(chapters);
+motion.addEventListener("change", refresh);
